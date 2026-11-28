@@ -12,7 +12,9 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, name: windows, file: genre-merger.exe }
-              runs-on: ${{ matrix.os }}
+          - { os: macos-latest,   name: macos,   file: genre-merger }
+          - { os: ubuntu-latest,  name: linux,   file: genre-merger }
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
